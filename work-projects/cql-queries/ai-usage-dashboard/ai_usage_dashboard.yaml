@@ -1,0 +1,182 @@
+$schema: https://schemas.humio.com/dashboard/v0.24.0
+name: "AI Usage – Company"
+updateFrequency: never
+timeSelector: {}
+sharedTimeInterval:
+  enabled: true
+  isLive: false
+  start: 30d
+labels:
+- AI
+widgets:
+  9579d59b-36ed-591e-a5c5-a6240e0aa286:
+    x: 0
+    y: 0
+    height: 5
+    width: 12
+    queryString: |-
+      (#event_simpleName=ProcessRollup2) OR (#event_simpleName=DnsRequest DomainName=/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|anthropic\.com|gemini\.google\.com|copilot\.microsoft\.com|perplexity\.ai|deepseek\.com|huggingface\.co|character\.ai|mistral\.ai)$/i)
+      | case {
+          #event_simpleName=ProcessRollup2 | falconPID := TargetProcessId;
+          #event_simpleName=DnsRequest     | falconPID := ContextProcessId
+                                           | dns_day := formatTime("%Y-%m-%d", field=@timestamp, timezone="UTC");
+        }
+      | selfJoinFilter(field=[aid, falconPID], where=[{#event_simpleName=ProcessRollup2}, {#event_simpleName=DnsRequest}])
+      | groupBy([aid, falconPID], function=collect([UserName, dns_day]), limit=max)
+      | dns_day=*
+      | splitString(field=dns_day, by="\n", as=day)
+      | split(day)
+      | UserName!=/(\$$|^SYSTEM$|^LOCAL SERVICE$|^NETWORK SERVICE$)/i
+      | groupBy([day], function=[count(aid, distinct=true, as=unique_hosts), count(UserName, distinct=true, as=unique_users)])
+      | parseTimestamp(format="yyyy-MM-dd", field=day, timezone="UTC")
+      | timeChart(span=1d, function=[max(unique_hosts, as="Unique hosts"), max(unique_users, as="Unique users")])
+    end: now
+    start: 30d
+    options:
+      connect-points: false
+      imputation: "none"
+      legend: true
+    visualization: time-chart
+    title: "Unique users and hosts using AI per day"
+    isLive: false
+    type: query
+  c35a0182-e620-5443-8fba-d160729a99e5:
+    x: 0
+    y: 5
+    height: 6
+    width: 6
+    queryString: |-
+      #event_simpleName=DnsRequest DomainName=/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|anthropic\.com|gemini\.google\.com|copilot\.microsoft\.com|perplexity\.ai|deepseek\.com|huggingface\.co|character\.ai|mistral\.ai)$/i
+      | case {
+          DomainName=/(^|\.)(chatgpt\.com|openai\.com)$/i     | ai_service := "OpenAI / ChatGPT";
+          DomainName=/(^|\.)(claude\.ai|anthropic\.com)$/i    | ai_service := "Anthropic / Claude";
+          DomainName=/(^|\.)gemini\.google\.com$/i            | ai_service := "Google Gemini";
+          DomainName=/(^|\.)copilot\.microsoft\.com$/i        | ai_service := "Microsoft Copilot";
+          DomainName=/(^|\.)perplexity\.ai$/i                 | ai_service := "Perplexity";
+          DomainName=/(^|\.)deepseek\.com$/i                  | ai_service := "DeepSeek";
+          DomainName=/(^|\.)huggingface\.co$/i                | ai_service := "Hugging Face";
+          DomainName=/(^|\.)character\.ai$/i                  | ai_service := "Character.AI";
+          DomainName=/(^|\.)mistral\.ai$/i                    | ai_service := "Mistral";
+          * ;
+        }
+      | groupBy([ai_service], function=[count(aid, distinct=true, as=unique_hosts), count(as=dns_requests)])
+      | sort(unique_hosts, order=desc)
+    end: now
+    start: 30d
+    options:
+      barChartOrientation: "horizontal"
+      legend: false
+    visualization: bar-chart
+    title: "Top AI services by unique hosts"
+    isLive: false
+    type: query
+  ae228495-7a6e-5a57-bcc3-4e07a5763829:
+    x: 6
+    y: 5
+    height: 6
+    width: 6
+    queryString: |-
+      (#event_simpleName=ProcessRollup2) OR (#event_simpleName=DnsRequest DomainName=/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|anthropic\.com|gemini\.google\.com|copilot\.microsoft\.com|perplexity\.ai|deepseek\.com|huggingface\.co|character\.ai|mistral\.ai)$/i)
+      | case {
+          #event_simpleName=ProcessRollup2 | falconPID := TargetProcessId;
+          #event_simpleName=DnsRequest     | falconPID := ContextProcessId;
+        }
+      | selfJoinFilter(field=[aid, falconPID], where=[{#event_simpleName=ProcessRollup2}, {#event_simpleName=DnsRequest}])
+      | groupBy([aid, falconPID], function=[collect([UserName, DomainName]), count(DomainName, as=ai_requests)], limit=max)
+      | ai_requests > 0
+      | UserName=*
+      | UserName!=/(\$$|^SYSTEM$|^LOCAL SERVICE$|^NETWORK SERVICE$)/i
+      | groupBy([UserName], function=[sum(ai_requests, as=ai_requests), count(aid, distinct=true, as=hosts), collect([DomainName], limit=20)])
+      | sort(ai_requests, order=desc, limit=20)
+      | rename(field=DomainName, as=domains_seen)
+    end: now
+    start: 30d
+    options:
+      row-numbers-enabled: false
+    visualization: table-view
+    title: "Top 20 users by AI requests"
+    isLive: false
+    type: query
+  9d105743-89f6-51fc-aa64-b59c15e289b7:
+    x: 0
+    y: 11
+    height: 6
+    width: 6
+    queryString: |-
+      #event_simpleName=DnsRequest DomainName=/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|anthropic\.com|gemini\.google\.com|copilot\.microsoft\.com|perplexity\.ai|deepseek\.com|huggingface\.co|character\.ai|mistral\.ai)$/i
+      | match(file="aid_master_main.csv", field=aid, include=[ComputerName, OU, SiteName], strict=false)
+      | default(field=OU, value="(no OU)")
+      | groupBy([OU], function=[count(aid, distinct=true, as=unique_hosts), count(as=ai_requests)])
+      | sort(unique_hosts, order=desc, limit=25)
+    end: now
+    start: 30d
+    options:
+      barChartOrientation: "horizontal"
+      legend: false
+    visualization: bar-chart
+    title: "AI usage by host group / department"
+    isLive: false
+    type: query
+  d62e212c-66fb-5303-9bab-45b7245c2406:
+    x: 6
+    y: 11
+    height: 6
+    width: 6
+    queryString: |-
+      #event_simpleName=ProcessRollup2
+      | ImageFileName=/((\\|\/)(chatgpt|claude|copilot|ollama|ollama app|ollama_llama_server|lm studio|lms|llama-server|gpt4all)(\.exe)?$)|gpt4all|lm-studio|lmstudio/i
+      | case {
+          ImageFileName=/ollama/i                                      | app := "Ollama"    | category := "Local model";
+          ImageFileName=/(lm studio|lm-studio|lmstudio|\blms(\.exe)?$)/i | app := "LM Studio" | category := "Local model";
+          ImageFileName=/gpt4all/i                                     | app := "GPT4All"   | category := "Local model";
+          ImageFileName=/llama-server/i                                | app := "llama.cpp" | category := "Local model";
+          ImageFileName=/chatgpt/i                                     | app := "ChatGPT"   | category := "Desktop app";
+          ImageFileName=/claude/i                                      | app := "Claude"    | category := "Desktop app";
+          ImageFileName=/copilot/i                                     | app := "Copilot"   | category := "Desktop app";
+          *                                                            | app := FileName    | category := "Other";
+        }
+      | match(file="aid_master_main.csv", field=aid, include=[ComputerName], strict=false)
+      | groupBy([aid, ComputerName], function=[collect([category, app, UserName]), count(as=launches), min(@timestamp, as=first_seen), max(@timestamp, as=last_seen)])
+      | first_seen := formatTime("%Y-%m-%d %H:%M", field=first_seen, timezone="UTC")
+      | last_seen  := formatTime("%Y-%m-%d %H:%M", field=last_seen,  timezone="UTC")
+      | sort(launches, order=desc, limit=200)
+    end: now
+    start: 30d
+    options:
+      row-numbers-enabled: false
+    visualization: table-view
+    title: "Hosts running local models or AI desktop apps"
+    isLive: false
+    type: query
+  f9fd834f-ae08-53fe-96f7-92ad3c119f50:
+    x: 0
+    y: 17
+    height: 6
+    width: 6
+    queryString: |-
+      #event_simpleName=DnsRequest DomainName=/(^|\.)(chatgpt\.com|openai\.com|claude\.ai|anthropic\.com|gemini\.google\.com|copilot\.microsoft\.com|perplexity\.ai|deepseek\.com|huggingface\.co|character\.ai|mistral\.ai)$/i
+      | case {
+          DomainName=/(^|\.)(chatgpt\.com|openai\.com)$/i     | ai_service := "OpenAI / ChatGPT";
+          DomainName=/(^|\.)(claude\.ai|anthropic\.com)$/i    | ai_service := "Anthropic / Claude";
+          DomainName=/(^|\.)gemini\.google\.com$/i            | ai_service := "Google Gemini";
+          DomainName=/(^|\.)copilot\.microsoft\.com$/i        | ai_service := "Microsoft Copilot";
+          DomainName=/(^|\.)perplexity\.ai$/i                 | ai_service := "Perplexity";
+          DomainName=/(^|\.)deepseek\.com$/i                  | ai_service := "DeepSeek";
+          DomainName=/(^|\.)huggingface\.co$/i                | ai_service := "Hugging Face";
+          DomainName=/(^|\.)character\.ai$/i                  | ai_service := "Character.AI";
+          DomainName=/(^|\.)mistral\.ai$/i                    | ai_service := "Mistral";
+          * ;
+        }
+      | match(file="aid_master_main.csv", field=aid, include=[ComputerName], strict=false)
+      | groupBy([ai_service], function=[min(@timestamp, as=first_seen), count(aid, distinct=true, as=unique_hosts), collect([ComputerName, DomainName], limit=25)])
+      | test(first_seen > (now() - 604800000))
+      | first_seen := formatTime("%Y-%m-%d %H:%M", field=first_seen, timezone="UTC")
+      | sort(first_seen, order=desc)
+    end: now
+    start: 30d
+    options:
+      row-numbers-enabled: false
+    visualization: table-view
+    title: "New AI services seen for the first time this week"
+    isLive: false
+    type: query

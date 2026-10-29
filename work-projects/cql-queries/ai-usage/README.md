@@ -64,6 +64,10 @@ To add a service, add its domain to the `DomainName` filter regex and add a matc
 - **Windows only.** macOS and Linux endpoints are excluded by `event_platform=Win`.
 - **Coverage gaps.** Services not in the list, such as Microsoft Copilot, Perplexity, Mistral, and Hugging Face, won't appear.
 
+## Related
+
+- [`ai-usage-dashboard`](../ai-usage-dashboard): a 30-day NG-SIEM dashboard built on the same idea, covering more services and adding local-model detection
+
 ## Status
 
 Completed
