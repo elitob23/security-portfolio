@@ -20,10 +20,7 @@ This is where I keep the security work I'm actually proud of. Industry backed pr
 
 ## About This Repo
 
-This repo is split into two categories:
-
-- **`work-projects/`** - real security work from my day job. Details are sanitized, but the scope and the outcomes are exactly what happened.
-- **`homelab/`** - Independent projects built and run in my personal homelab, as well as HackTheBox Write Ups.
+This repo contains **`work-projects/`**: real security work from my day job. Details are sanitized, but the scope and the outcomes are exactly what happened.
 
 Each project folder includes a full README covering the problem, approach, technical detail, and outcome.
 
@@ -40,15 +37,6 @@ Each project folder includes a full README covering the problem, approach, techn
 | [SOAR Automation](work-projects/SOAR-Automation) | Falcon Fusion SOAR workflows that automatically triage, notify on, and contain detections, starting with Falcon OverWatch detections | ✅ Complete |
 | [Python Scripts](work-projects/python-scripts) | Python scripts for security operations: automation, data pulls from security tools, and investigation support | ✅ Complete |
 | [PowerShell Scripts](work-projects/powershell-scripts) | PowerShell scripts for security operations: Active Directory password enforcement and vulnerable software remediation deployed through CrowdStrike RTR | ✅ Complete |
-
-
-## Homelab
-
-| Project | Summary | Status |
-|---|---|---|
-| [VLAN Segmentation](homelab/vlan-segmentation) | Six-VLAN network segmentation design | In Progress |
-| [Wazuh SIEM Deployment + OpenVAS](homelab/wazuh-siem-deployment) | Wazuh deployment on Ubuntu Server + OpenVAS Vulnerability Scanner | In Progress |
-
 
 ## Contact
 
