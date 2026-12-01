@@ -27,6 +27,7 @@ Each project folder includes a full README covering the problem, approach, techn
 | Project | Summary | Status |
 |---|---|---|
 | [Critical Vulnerability Management](work-projects/vulnerability-management) | Remediated known Critical CVEs affecting Microsoft Teams, Zoom, and outdated .NET Frameworks | ✅ Complete |
+| [Risk-Based Vulnerability Pipeline](work-projects/vuln-prioritization-pipeline) | Python pipeline on the Falcon API that tiers ~30K+ open findings by real exploitability (CISA KEV, exploit intel, asset type), sets SLAs, and builds a weekly patch plan in four waves. Servers/DCs with a P1 went 7 → 0, SLA met 95% → 99% | ✅ Complete |
 | Credential Compromise Containment | Contained a live credential compromise across 300+ endpoints, 5 locations, in under 10 minutes via CrowdStrike Falcon | ✅ Complete |
 | [Domain-Wide Password Policy Overhaul](work-projects/password-policy) | Redesigned password policy (15-char minimum) and rolled out via PowerShell & GPO to 300+ accounts | ✅ Complete |
 | [JIT Access Model](work-projects/jit-access-model) | Removed all standing local admin and domain admin across 300+ endpoints, replaced with MFA-gated, time-boxed JIT elevation in CrowdStrike Falcon (30–50 requests/week) | ✅ Complete |
