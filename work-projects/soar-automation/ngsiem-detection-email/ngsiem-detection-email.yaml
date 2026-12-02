@@ -1,0 +1,48 @@
+# Workflow: NG-SIEM Detection - Email Alert (High+)
+# Fires on every Next-Gen SIEM detection (Signal trigger, event Investigatable/NGSIEM).
+# If severity is High or Critical (numeric >= 4), emails a summary to the security inbox.
+# Lower severities are skipped. They still appear under Next-Gen SIEM detections in the console.
+# Why: correlation rule email notifications only send when a rule FAILS to run, so detections
+# themselves never reached anyone's inbox.
+#
+# Sanitized: replace security-team@example.com with a Falcon user or an approved domain address.
+name: NG-SIEM Detection - Email Alert (High+)
+description: Emails the security inbox when any Next-Gen SIEM detection of High or Critical severity fires. Correlation rule email only fires on rule failure, so this is the alert path for detections.
+trigger:
+    next:
+        - severity_high_or_above
+    name: NG-SIEM Detection
+    event: Investigatable/NGSIEM
+    type: Signal
+    version_constraint: ~1
+conditions:
+    severity_high_or_above:
+        next:
+            - SendDetectionEmail
+        cel_expression: "data['Trigger.Detection.Severity'] >= 4"
+        display:
+            - Severity is High or Critical
+        else:
+            - SkipLowSeverity
+actions:
+    SendDetectionEmail:
+        id: 07413ef9ba7c47bf5a242799f59902cc
+        name: Send email - NG-SIEM detection alert
+        properties:
+            to:
+                - security-team@example.com
+            subject: "[NG-SIEM ${data['Trigger.Detection.SeverityDisplayName']}] ${data['Trigger.Detection.Name']}"
+            msg: "<html><body><h2>${data['Trigger.Detection.Name']}</h2><p><b>Severity:</b> ${data['Trigger.Detection.SeverityDisplayName']}<br><b>Observed:</b> ${data['Trigger.ObservedTime']}<br><b>Status:</b> ${data[?'Trigger.Detection.StatusDisplayName'].orValue('n/a')}</p><p><b>Source IPs:</b> ${data[?'Trigger.Detection.NGSIEM.SourceIPs'].orValue([])}<br><b>Destination IPs:</b> ${data[?'Trigger.Detection.NGSIEM.DestinationIPs'].orValue([])}<br><b>User names:</b> ${data[?'Trigger.Detection.NGSIEM.UserNames'].orValue([])}<br><b>Hosts:</b> ${data[?'Trigger.Detection.NGSIEM.HostNames'].orValue([])}<br><b>Log source:</b> ${data[?'Trigger.Detection.NGSIEM.SourceVendors'].orValue([])} ${data[?'Trigger.Detection.NGSIEM.SourceProducts'].orValue([])}</p><p><b>Detection ID:</b> ${data['Trigger.Detection.DetectionID']}</p><p><a href=\"${data['Trigger.SourceEventURL']}\">Open the detection in Falcon</a></p><p>Triage steps are in the rule description.</p></body></html>"
+            msg_type: html
+        version_constraint: ~1
+    SkipLowSeverity:
+        id: 702d15788dbbffdf0b68d8e2f3599aa4
+        class: CreateVariable
+        name: Create variable - Below High severity, no email
+        properties:
+            variable_schema:
+                type: object
+                properties:
+                    skipped_reason:
+                        type: string
+        version_constraint: ~1

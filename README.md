@@ -47,7 +47,8 @@ Identified a firewall admin page receiving 73,000 brute-force attempts per week,
 | Project | Description |
 |---|---|
 | [Security Triage Playbooks](work-projects/security-triage-playbook) | Triage procedures for common detections: what the alert means, initial checks, known false positives and escalation criteria |
-| [SOAR Automation](work-projects/soar-automation) | Falcon Fusion SOAR workflows that triage, notify on and contain detections automatically |
+| [SOAR Automation](work-projects/soar-automation) | Falcon Fusion SOAR workflows that triage, notify on and contain detections automatically, including email alerting for every NG-SIEM custom rule |
+| [Claude Code Skills](work-projects/claude-code-skills) | Custom AI skills that build cited incident timelines from live Falcon data, hold back their verdict until the analyst gives one, and record lessons in an analyst notebook |
 | Credential Compromise Containment | Contained a live credential compromise across 300+ endpoints and 5 locations in under 10 minutes using CrowdStrike Falcon (write-up in progress) |
 
 ### Scripts and Tools
@@ -63,6 +64,7 @@ Identified a firewall admin page receiving 73,000 brute-force attempts per week,
 | EDR / XDR | CrowdStrike Falcon (Insight, Identity Protection, Exposure Management, Real-Time Response) |
 | SIEM and Detection | Falcon Next-Gen SIEM, CQL, Wazuh, MITRE ATT&CK, threat hunting |
 | Automation | Falcon Fusion SOAR, Python (FalconPy, openpyxl), PowerShell |
+| AI Tooling | Claude Code skills, Model Context Protocol (Falcon MCP) |
 | Identity | Active Directory, Group Policy, Microsoft Entra ID, LAPS, just-in-time access |
 | Vulnerability Management | Risk-based prioritization (CISA KEV, ExPRT, SSVC), SLA tracking, patch deployment |
 | Networking | Fortinet FortiGate, Cisco, TCP/IP |
@@ -86,6 +88,7 @@ work-projects/
 ├── cql-queries/                    CQL detections, hunting queries and a dashboard
 ├── security-triage-playbook/       Alert triage playbooks
 ├── soar-automation/                Falcon Fusion SOAR workflows
+├── claude-code-skills/             AI-assisted investigation skills
 ├── powershell-scripts/             PowerShell scripts
 └── python-scripts/                 Python security tools
 ```

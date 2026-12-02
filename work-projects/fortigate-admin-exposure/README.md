@@ -120,6 +120,7 @@ flowchart LR
 - Confirmed **no unauthorized admin logins** before the fix
 - The change caused **no outages**. The one service using that link was checked before and after
 - A high-severity detection for external admin logins is **live and verified end to end**, with five reusable investigation queries
+- Detections now reach the inbox: an [NG-SIEM email workflow](../soar-automation/ngsiem-detection-email) sends High and Critical detections from this rule, and every other custom rule, as soon as they fire
 - This work was the start of a wider NG-SIEM detection buildout built around threats actually seen in our own logs
 
 ## Skills Demonstrated

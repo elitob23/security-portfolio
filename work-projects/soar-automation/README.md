@@ -12,7 +12,8 @@ CrowdStrike Falcon Fusion SOAR workflows I've built to automate detection respon
 
 | Workflow | Summary | Trigger | Status |
 |---|---|---|---|
-| [Falcon OverWatch Detection: Notification & Remediation](falcon-overwatch-detection) | Triages, notifies on, and contains detections attributed to Falcon OverWatch across EPP, IDP, and OverWatch generic detections | Signal → Detection | ✅ Complete |
+| [Falcon OverWatch Detection: Notification & Remediation](falcon-overwatch-detection) | Triages, notifies on, and contains detections attributed to Falcon OverWatch across EPP, IDP, and OverWatch generic detections | Signal → Detection | Complete |
+| [NG-SIEM Detection: Email Alert](ngsiem-detection-email) | Emails the security inbox when any Next-Gen SIEM detection of High or Critical severity fires, covering every custom correlation rule | Signal → NG-SIEM Detection | Complete |
 
 ## Structure
 
