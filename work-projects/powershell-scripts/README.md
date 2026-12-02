@@ -53,7 +53,7 @@ powershell-scripts/
     └── office2007.ps1
 ```
 
-The same scripts also live in the project folders they were written for, so each project stays self-contained.
+This folder is the single home for every PowerShell script in the portfolio. Project write-ups link here instead of keeping their own copies.
 
 ## Getting Started
 
@@ -80,8 +80,8 @@ The same scripts also live in the project folders they were written for, so each
 
 ## Related Projects
 
-- [Critical Vulnerability Management](../vulnerability-management): the CVEs the remediation scripts closed, and how they were rolled out through RTR
+- [5,000+ Vulnerability Backlog Cleanup](../vulnerability-management): the CVEs the remediation scripts closed, and how they were rolled out through RTR
 - [Domain-Wide Password Policy Overhaul](../password-policy): the policy change `passwordchange.ps1` enforced
 - [Python Scripts](../python-scripts): the Python side of my security tooling
 - [JIT Access Model](../jit-access-model): the other half of the identity work
-- [CrowdStrike Query Language (CQL)](../cql-queries): finding the vulnerable hosts in the first place
+- [CQL Library](../cql-queries): finding the vulnerable hosts in the first place

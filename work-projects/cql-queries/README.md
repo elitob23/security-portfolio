@@ -1,24 +1,56 @@
-# cql-queries
+# CQL Library
 
 <img width="900" alt="CrowdStrike Query Language banner listing the queries in this folder" src="banner.svg" />
 
-A working collection of CrowdStrike Query Language (CQL) queries used for detection engineering, threat hunting, and investigation in CrowdStrike Falcon Next-Gen SIEM.
+![CrowdStrike Falcon](https://img.shields.io/badge/CrowdStrike-Next--Gen%20SIEM-E01F3D?style=for-the-badge)
+![CQL](https://img.shields.io/badge/CQL-Detection%20%26%20Hunting-A371F7?style=for-the-badge)
+
+CrowdStrike Query Language (CQL) queries I use for detection engineering, threat hunting and investigation in CrowdStrike Falcon Next-Gen SIEM. Each one has its own folder with a README covering what it finds, how it works and how to read the results.
+
+**Author:** Elias Tobin
 
 [← Back to portfolio home](../../README.md)
 
-## Purpose
+## Query Index
 
-This folder exists to:
+### Detections
+Scheduled searches and correlation rules for Falcon NG-SIEM.
 
-- Keep reusable queries in version control instead of scattered across saved searches
-- Document the intent, data source, and tuning history behind each query
-- Track detection logic as code, so changes are reviewable and reversible
+| Query | What it catches | ATT&CK |
+|---|---|---|
+| [ClickFix Detection](clickfix-detection) | A shell or LOLBin launched by a browser, Office app or Explorer, labeled with the ClickFix pattern it matches. Includes 5 investigation queries | T1204.004 |
+| [Privilege Escalation](privesc-detection) | A remote logon, then a non-elevated shell, then an elevated shell as a different user on the same host | T1548 |
+| [FortiGate Admin Login from Outside](../fortigate-admin-exposure) | Any successful firewall admin login from an internet IP. Lives with its project write-up | T1078, T1190 |
+
+### Hunting & Inventory
+Ad-hoc questions answered from data the Falcon sensor already collects.
+
+| Query | What it answers |
+|---|---|
+| [AI Usage](ai-usage) | Which users and hosts are reaching generative AI services, from DNS telemetry |
+| [ShieldBreak Hosts](shieldbreak-hosts) | Which endpoints are exposed to a newly announced CVE, with the context to prioritize them |
+| [Windows 11 24H2](w11-24h2) | Which endpoints are already on Windows 11 24H2 (build 26100) |
+
+### Dashboards
+| Dashboard | What it shows |
+|---|---|
+| [AI Usage Dashboard](ai-usage-dashboard) | A six-widget NG-SIEM dashboard of generative AI and local model use over 30 days, built from CQL and created through the API |
 
 ## Structure
 
-Each query lives in its own `.cql` file, named in lowercase with hyphens - for example `suspicious-powershell-encodedcommand.cql`.
+```text
+cql-queries/
+├── README.md                 This index
+├── <query-name>/
+│   ├── README.md             What it finds, how it works, how to read the results
+│   ├── <query>.cql           The query itself
+│   ├── howitworks.txt        Block-by-block walkthrough (larger queries)
+│   └── investigation/        Follow-up queries for an alert (detections)
+```
 
-## Query file format
+Folders and files are named in lowercase with hyphens.
+
+## Query File Format
 
 Every query starts with a comment header so it can be understood without the surrounding context:
 
@@ -36,12 +68,11 @@ Every query starts with a comment header so it can be understood without the sur
 
 ## Usage
 
-Queries are written against Falcon NG-SIEM and assume the event fields and repositories available in that platform. Time ranges are not hardcoded. Set them at search time unless the query depends on a specific window, in which case it's noted in the header.
+Queries are written for Falcon NG-SIEM and assume the event fields and repositories available there. Time ranges aren't hardcoded. Set them at search time, unless the query depends on a specific window, in which case it's noted in the header.
 
-Field names and data availability vary by sensor version, ingested data sources, and platform (Windows / macOS / Linux). Test before relying on any query.
+Field names and data availability vary by sensor version, ingested data sources and platform (Windows / macOS / Linux). Test before relying on any query.
 
 ## Notes
 
-- All queries are sanitized. No hostnames, usernames, IP addresses, domains, or other environment-specific identifiers are included. Placeholder values are used where an identifier would otherwise appear.
-- Queries here represent detection logic only, not configuration of or insight into any specific production environment.
+- All queries are sanitized. No hostnames, usernames, IP addresses, domains or other environment-specific identifiers are included. Placeholders are used where an identifier would otherwise appear.
 - This is a personal reference repository and is not affiliated with or endorsed by CrowdStrike.

@@ -2,6 +2,10 @@
 
 A production correlation rule in Falcon Next-Gen SIEM that detects a likely privilege escalation on a Windows host. It fires when one user logs on remotely, runs a non-elevated shell, and an elevated shell then appears on the same host running as a different user.
 
+**Author:** Elias Tobin
+
+[← Back to CQL Library](../README.md) · [← Back to portfolio home](../../../README.md)
+
 Query file: [`privesc-detection.cql`](privesc-detection.cql)
 
 | | |

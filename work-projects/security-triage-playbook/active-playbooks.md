@@ -1,5 +1,7 @@
 # Active Playbooks
 
+[← Back to playbooks](README.md) · [← Back to portfolio home](../../README.md)
+
 The triage playbooks currently in active use. Each one lives in its own file under [`playbooks/`](playbooks/) and follows the [master template](README.md#playbook-master-template).
 
 | # | Playbook | What it catches | Default severity | ATT&CK |
@@ -8,6 +10,15 @@ The triage playbooks currently in active use. Each one lives in its own file und
 | 2 | [Suspicious Web-Based Activity (ML)](playbooks/suspicious-web-activity-ml.md) | ML-flagged anomalous browser sign-ins from unusual IPs or regions | Low – Medium | [T1078](https://attack.mitre.org/techniques/T1078/) |
 | 3 | [Access from Multiple Locations Concurrently](playbooks/concurrent-location-access.md) | "Impossible travel" — one account, two locations, no way to travel between them | Low – Medium | [T1078](https://attack.mitre.org/techniques/T1078/) |
 | 4 | [Anomalous RPC (Account Discovery)](playbooks/anomalous-rpc-account-discovery.md) | DCE/RPC enumeration of Active Directory objects against a Domain Controller | Low – Medium | [T1087](https://attack.mitre.org/techniques/T1087/) |
+
+## Triage guides for my own detections
+
+The custom detections I've built carry their own triage steps, next to the query:
+
+| Detection | Triage section |
+|---|---|
+| ClickFix execution from a browser, Office or Explorer | [ClickFix: Triage and investigation queries](../cql-queries/clickfix-detection/README.md#triage) |
+| FortiGate admin login from an internet IP | [Firewall Admin Exposure: Triage when it fires](../fortigate-admin-exposure/README.md#triage-when-it-fires) |
 
 ## Quick reference
 

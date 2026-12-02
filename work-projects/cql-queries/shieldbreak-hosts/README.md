@@ -2,6 +2,10 @@
 
 A CQL query that lists every endpoint Falcon Exposure Management has flagged as vulnerable to CVE-2026-69414 ("ShieldBreak"), along with the host details and exposure context needed to prioritize remediation.
 
+**Author:** Elias Tobin
+
+[← Back to CQL Library](../README.md) · [← Back to portfolio home](../../../README.md)
+
 Query file: [`shieldbreak.cql`](shieldbreak.cql)
 
 ## Purpose

@@ -1,48 +1,99 @@
-# security-portfolio
+<img align="right" width="150" alt="Avatar" src="https://github.com/user-attachments/assets/aa85b826-0041-42b3-955b-77938cfe494f" />
 
-This is where I keep the security work I'm actually proud of. Industry backed projects, as well as projects I have completed on my own time.
+# Elias Tobin
 
-<img width="300" height="300" alt="nxKX671" src="https://github.com/user-attachments/assets/aa85b826-0041-42b3-955b-77938cfe494f" />
+**Cybersecurity Analyst | Security Engineering**
 
-## Professional Profile
+This repository documents security projects from my current role. Each write-up covers the problem, the approach, the technical detail and the outcome. All environment details have been removed, but the scope and results are accurate.
 
-**Target Focus:** Cybersecurity Analyst / Security Engineering
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Elias%20Tobin-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://ca.linkedin.com/in/eliastobin)
+[![Email](https://img.shields.io/badge/Email-elitob23%40gmail.com-555?style=flat-square&logo=gmail&logoColor=white)](mailto:elitob23@gmail.com)
+[![CCNA](https://img.shields.io/badge/Cisco-CCNA-1BA0D7?style=flat-square&logo=cisco&logoColor=white)](https://www.credly.com/badges/8d46b3aa-948c-4b5d-b7a3-601fb8a5f801/public_url)
 
-**Core Competencies:** Identity and Access Management, Vulnerability Management, SIEM (CrowdStrike Falcon Next-Gen SIEM, Wazuh), Endpoint Detection & Response (CrowdStrike Falcon), SOAR / Security Automation (Falcon Fusion), Network Security, Threat Hunting, Scripting (PowerShell, Python), Ethical Hacking (HackTheBox)
+<br clear="right"/>
 
-**Education:**
-- B.S. Cybersecurity & Information Assurance, Western Governors University (WGU)
-- Diploma in IT System Administration (With Honors)
+## Featured Projects
 
-**Active Qualifications:** [CCNA](https://www.credly.com/badges/8d46b3aa-948c-4b5d-b7a3-601fb8a5f801/public_url), CompTIA Network+, CompTIA A+
+**[Risk-Based Vulnerability Pipeline](work-projects/vuln-prioritization-pipeline)**
+A Python pipeline built on the CrowdStrike Falcon API that ranks 30,000+ open findings by real-world exploitability and produces a weekly patch plan. Servers and domain controllers with a P1 finding went from 7 to 0, and fixes completed within SLA rose from 95% to 99%.
 
-## About This Repo
+**[Just-In-Time Privileged Access](work-projects/jit-access-model)**
+Removed all standing local admin and domain admin rights across 300+ endpoints and replaced them with MFA-gated, time-limited elevation in CrowdStrike Falcon.
 
-This repo contains **`work-projects/`**: real security work from my day job. Details are sanitized, but the scope and the outcomes are exactly what happened.
+**[Firewall Admin Exposure](work-projects/fortigate-admin-exposure)**
+Identified a firewall admin page receiving 73,000 brute-force attempts per week, confirmed no successful logins, closed the exposure without downtime, and built a tested detection for external admin logins.
 
-Each project folder includes a full README covering the problem, approach, technical detail, and outcome.
+## Projects by Domain
 
-## Work Projects
+### Vulnerability Management
+| Project | Description |
+|---|---|
+| [Vulnerability Backlog Remediation](work-projects/vulnerability-management) | Remediated a backlog of 5,000+ critical and high CVEs (Teams, Zoom, .NET, Office 2007) using PowerShell deployed through CrowdStrike RTR |
+| [Risk-Based Vulnerability Pipeline](work-projects/vuln-prioritization-pipeline) | Ongoing prioritization using CISA KEV and exploit intelligence, with SLAs, weekly patch waves and remediation tracking |
 
-| Project | Summary | Status |
-|---|---|---|
-| [Critical Vulnerability Management](work-projects/vulnerability-management) | Remediated known Critical CVEs affecting Microsoft Teams, Zoom, and outdated .NET Frameworks | ✅ Complete |
-| [Risk-Based Vulnerability Pipeline](work-projects/vuln-prioritization-pipeline) | Python pipeline on the Falcon API that tiers ~30K+ open findings by real exploitability (CISA KEV, exploit intel, asset type), sets SLAs, and builds a weekly patch plan in four waves. Servers/DCs with a P1 went 7 → 0, SLA met 95% → 99% | ✅ Complete |
-| Credential Compromise Containment | Contained a live credential compromise across 300+ endpoints, 5 locations, in under 10 minutes via CrowdStrike Falcon | ✅ Complete |
-| [Domain-Wide Password Policy Overhaul](work-projects/password-policy) | Redesigned password policy (15-char minimum) and rolled out via PowerShell & GPO to 300+ accounts | ✅ Complete |
-| [JIT Access Model](work-projects/jit-access-model) | Removed all standing local admin and domain admin across 300+ endpoints, replaced with MFA-gated, time-boxed JIT elevation in CrowdStrike Falcon (30–50 requests/week) | ✅ Complete |
-| [Firewall Admin Exposure](work-projects/fortigate-admin-exposure) | Found a FortiGate admin page under brute force (73K failed logins in a week), confirmed no one got in, closed the exposure with no outages, and built and tested an NG-SIEM detection for external admin logins | ✅ Complete |
-| [Security Triage Playbook](work-projects/security-triage-playbook) | Analyst triage playbooks for the detections I work most: what each alert means, the first three checks, false positive patterns, and the escalation threshold | ✅ Complete |
-| [CrowdStrike Query Language (CQL)](work-projects/cql-queries) | CQL Queries for detection engineering, threat hunting, and investigation in CrowdStrike Falcon Next-Gen SIEM | ✅ Complete |
-| [SOAR Automation](work-projects/SOAR-Automation) | Falcon Fusion SOAR workflows that automatically triage, notify on, and contain detections, starting with Falcon OverWatch detections | ✅ Complete |
-| [Python Scripts](work-projects/python-scripts) | Python scripts for security operations: automation, data pulls from security tools, and investigation support | ✅ Complete |
-| [PowerShell Scripts](work-projects/powershell-scripts) | PowerShell scripts for security operations: Active Directory password enforcement and vulnerable software remediation deployed through CrowdStrike RTR | ✅ Complete |
+### Identity and Access Management
+| Project | Description |
+|---|---|
+| [Just-In-Time Privileged Access](work-projects/jit-access-model) | Zero standing admin rights. Users request elevation in Teams and verify with Entra ID MFA, and access is revoked automatically when the window ends |
+| [Password Policy Overhaul](work-projects/password-policy) | Moved 300+ accounts to a 15-character minimum with no forced expiry, in line with NIST 800-63B, using GPO and PowerShell |
 
-## Contact
+### Detection Engineering and Threat Hunting
+| Project | Description |
+|---|---|
+| [Firewall Admin Exposure](work-projects/fortigate-admin-exposure) | Investigated and closed an exposed firewall admin interface, then built and tested a detection rule for external admin logins |
+| [CQL Library](work-projects/cql-queries) | Detection rules, hunting queries and an NG-SIEM dashboard written in CrowdStrike Query Language, including ClickFix and privilege escalation detections |
 
-- LinkedIn: [Elias Tobin](https://ca.linkedin.com/in/eliastobin)
-- Email: elitob23@gmail.com
+### Security Operations and Automation
+| Project | Description |
+|---|---|
+| [Security Triage Playbooks](work-projects/security-triage-playbook) | Triage procedures for common detections: what the alert means, initial checks, known false positives and escalation criteria |
+| [SOAR Automation](work-projects/soar-automation) | Falcon Fusion SOAR workflows that triage, notify on and contain detections automatically |
+| Credential Compromise Containment | Contained a live credential compromise across 300+ endpoints and 5 locations in under 10 minutes using CrowdStrike Falcon (write-up in progress) |
+
+### Scripts and Tools
+| Project | Description |
+|---|---|
+| [PowerShell Scripts](work-projects/powershell-scripts) | Vulnerable software removal deployed through RTR, and Active Directory password enforcement |
+| [Python Scripts](work-projects/python-scripts) | IP reputation lookup, password generator for new accounts, and a TCP port scanner |
+
+## Technical Skills
+
+| Area | Tools and Skills |
+|---|---|
+| EDR / XDR | CrowdStrike Falcon (Insight, Identity Protection, Exposure Management, Real-Time Response) |
+| SIEM and Detection | Falcon Next-Gen SIEM, CQL, Wazuh, MITRE ATT&CK, threat hunting |
+| Automation | Falcon Fusion SOAR, Python (FalconPy, openpyxl), PowerShell |
+| Identity | Active Directory, Group Policy, Microsoft Entra ID, LAPS, just-in-time access |
+| Vulnerability Management | Risk-based prioritization (CISA KEV, ExPRT, SSVC), SLA tracking, patch deployment |
+| Networking | Fortinet FortiGate, Cisco, TCP/IP |
+| Offensive Security | HackTheBox |
+
+## Education and Certifications
+
+- B.S. Cybersecurity and Information Assurance, Western Governors University (WGU)
+- Diploma in IT System Administration, with Honors
+- [CCNA](https://www.credly.com/badges/8d46b3aa-948c-4b5d-b7a3-601fb8a5f801/public_url), CompTIA Network+, CompTIA A+
+
+## Repository Structure
+
+```text
+work-projects/
+├── vulnerability-management/       Vulnerability backlog remediation
+├── vuln-prioritization-pipeline/   Risk-based weekly patch plan (Python)
+├── jit-access-model/               Just-in-time privileged access
+├── password-policy/                Domain-wide password policy
+├── fortigate-admin-exposure/       Firewall exposure and detection rule
+├── cql-queries/                    CQL detections, hunting queries and a dashboard
+├── security-triage-playbook/       Alert triage playbooks
+├── soar-automation/                Falcon Fusion SOAR workflows
+├── powershell-scripts/             PowerShell scripts
+└── python-scripts/                 Python security tools
+```
+
+Project write-ups follow a consistent format: Situation, Task, Action, Technical Detail, Result and Skills. The query and script folders each have an index page linking to every item.
+
+All hostnames, usernames, IP addresses, domains, tenant details and credentials have been removed or replaced with placeholders.
 
 ## License
 
-MIT — see [LICENSE](LICENSE)
+[MIT](LICENSE). This is a personal portfolio and is not affiliated with or endorsed by any vendor mentioned.

@@ -2,6 +2,10 @@
 
 A Falcon Fusion SOAR workflow that automatically triages, notifies on, and contains detections attributed to **Falcon OverWatch**, across all detection types (EPP, IDP, and OverWatch generic).
 
+**Author:** Elias Tobin
+
+[← Back to SOAR Automation](../README.md) · [← Back to portfolio home](../../../README.md)
+
 | | |
 |---|---|
 | **Platform** | CrowdStrike Falcon Fusion SOAR |

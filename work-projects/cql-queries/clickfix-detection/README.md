@@ -4,6 +4,10 @@
 
 A scheduled detection in Falcon Next-Gen SIEM for ClickFix attacks on Windows hosts. It flags a shell or LOLBin started directly by a browser, an Office app, a PDF reader or Explorer, and labels each alert with the ClickFix command-line pattern it matches. It comes with five investigation queries that build out the context around an alert.
 
+**Author:** Elias Tobin
+
+[← Back to CQL Library](../README.md) · [← Back to portfolio home](../../../README.md)
+
 Detection query: [`clickfix-detection.cql`](clickfix-detection.cql)
 Investigation queries: [`investigation/`](investigation)
 

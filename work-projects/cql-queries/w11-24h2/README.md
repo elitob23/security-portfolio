@@ -2,6 +2,10 @@
 
 A CQL query that lists every Windows endpoint running build 26100, the build number for Windows 11 version 24H2, based on Falcon sensor OS version telemetry.
 
+**Author:** Elias Tobin
+
+[← Back to CQL Library](../README.md) · [← Back to portfolio home](../../../README.md)
+
 Query file: [`24h2.cql`](24h2.cql)
 
 ## Purpose

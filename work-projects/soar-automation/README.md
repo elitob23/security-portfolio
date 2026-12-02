@@ -4,13 +4,15 @@
 
 CrowdStrike Falcon Fusion SOAR workflows I've built to automate detection response: moving detections into triage, notifying analysts, and containing hosts when it's safe to do so.
 
+**Author:** Elias Tobin
+
 [← Back to portfolio home](../../README.md)
 
 ## Workflows
 
 | Workflow | Summary | Trigger | Status |
 |---|---|---|---|
-| [Falcon OverWatch Detection: Notification & Remediation](Falcon-OverWatch-Detection) | Triages, notifies on, and contains detections attributed to Falcon OverWatch across EPP, IDP, and OverWatch generic detections | Signal → Detection | ✅ Complete |
+| [Falcon OverWatch Detection: Notification & Remediation](falcon-overwatch-detection) | Triages, notifies on, and contains detections attributed to Falcon OverWatch across EPP, IDP, and OverWatch generic detections | Signal → Detection | ✅ Complete |
 
 ## Structure
 

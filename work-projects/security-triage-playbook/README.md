@@ -4,6 +4,8 @@
 
 A collection of practical, ground-up triage playbooks for security analysts. Each one gives an actionable, structured workflow for investigating, escalating, or safely closing a common security detection.
 
+**Author:** Elias Tobin
+
 [← Back to portfolio home](../../README.md)
 
 ## Why these playbooks?

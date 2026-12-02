@@ -2,6 +2,10 @@
 
 A six-widget Falcon Next-Gen SIEM dashboard that shows how generative AI services and local models are being used across the company over the last 30 days, built from CQL queries and created through the NG-SIEM API.
 
+**Author:** Elias Tobin
+
+[← Back to CQL Library](../README.md) · [← Back to portfolio home](../../../README.md)
+
 Query file: [`queries.md`](queries.md)
 Build script: [`create_dashboard.py`](create_dashboard.py)
 Dashboard template: [`ai_usage_dashboard.yaml`](ai_usage_dashboard.yaml)

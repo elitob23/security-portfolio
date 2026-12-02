@@ -147,5 +147,5 @@ An AbuseIPDB API key is required. See [API Key](#api-key).
 
 - [Security Triage Playbook](../../security-triage-playbook): the triage process this lookup feeds into
 - [CrowdStrike Query Language (CQL)](../../cql-queries): finding the traffic that makes an IP worth checking
-- [SOAR Automation](../../SOAR-Automation): the same enrichment, automated into a workflow
+- [SOAR Automation](../../soar-automation): the same enrichment, automated into a workflow
 - [python-scripts](../README.md): the rest of the Python tooling in this repo

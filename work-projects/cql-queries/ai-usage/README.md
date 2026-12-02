@@ -2,6 +2,10 @@
 
 A CQL query that shows which users and hosts are reaching major generative AI services from Windows endpoints, based on Falcon DNS telemetry.
 
+**Author:** Elias Tobin
+
+[← Back to CQL Library](../README.md) · [← Back to portfolio home](../../../README.md)
+
 Query file: [`aiusage.cql`](aiusage.cql)
 
 ## Purpose
