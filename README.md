@@ -1,6 +1,6 @@
-<img align="right" width="150" alt="Avatar" src="https://github.com/user-attachments/assets/aa85b826-0041-42b3-955b-77938cfe494f" />
-
 # Elias Tobin
+
+<img align="right" width="150" alt="Avatar" src="https://github.com/user-attachments/assets/aa85b826-0041-42b3-955b-77938cfe494f" />
 
 **Cybersecurity Analyst | Security Engineering**
 
@@ -49,13 +49,12 @@ Identified a firewall admin page receiving 73,000 brute-force attempts per week,
 | [Security Triage Playbooks](work-projects/security-triage-playbook) | Triage procedures for common detections: what the alert means, initial checks, known false positives and escalation criteria |
 | [SOAR Automation](work-projects/soar-automation) | Falcon Fusion SOAR workflows that triage, notify on and contain detections automatically, including email alerting for every NG-SIEM custom rule |
 | [Claude Code Skills](work-projects/claude-code-skills) | Custom AI skills that build cited incident timelines from live Falcon data, hold back their verdict until the analyst gives one, and record lessons in an analyst notebook |
-| Credential Compromise Containment | Contained a live credential compromise across 300+ endpoints and 5 locations in under 10 minutes using CrowdStrike Falcon (write-up in progress) |
 
 ### Scripts and Tools
 | Project | Description |
 |---|---|
 | [PowerShell Scripts](work-projects/powershell-scripts) | Vulnerable software removal deployed through RTR, and Active Directory password enforcement |
-| [Python Scripts](work-projects/python-scripts) | IP reputation lookup, password generator for new accounts, and a TCP port scanner |
+| [Python Scripts](work-projects/python-scripts) | IP reputation lookup and a password generator for new accounts, both in daily use |
 
 ## Technical Skills
 
@@ -91,6 +90,7 @@ work-projects/
 ├── claude-code-skills/             AI-assisted investigation skills
 ├── powershell-scripts/             PowerShell scripts
 └── python-scripts/                 Python security tools
+archive/                            Earlier learning projects
 ```
 
 Project write-ups follow a consistent format: Situation, Task, Action, Technical Detail, Result and Skills. The query and script folders each have an index page linking to every item.

@@ -4,7 +4,7 @@ A small multithreaded TCP port scanner. Give it a host and a port range, and it 
 
 **Author:** Elias Tobin
 
-[← Back to python-scripts](../README.md) · [← Back to portfolio home](../../../README.md)
+[← Back to archive](../README.md) · [← Back to portfolio home](../../README.md)
 
 Script: [`portscanner.py`](portscanner.py) · Walkthrough: [`howitworks.txt`](howitworks.txt)
 
