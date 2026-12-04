@@ -7,7 +7,7 @@
 This repository documents security projects from my current role. Each write-up covers the problem, the approach, the technical detail and the outcome. All environment details have been removed, but the scope and results are accurate.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-Elias%20Tobin-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://ca.linkedin.com/in/eliastobin)
-[![Email](https://img.shields.io/badge/Email-elias.tobin%40zarperions.com-555?style=flat-square&logo=gmail&logoColor=white)](mailto:elias.tobin@zarperions.com)
+[![Email](https://img.shields.io/badge/Email-elias.tobin%40zarperions.com-555?style=flat-square&logo=data%3Aimage%2Fsvg%2Bxml%3Bbase64%2CPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyNCAyNCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLXdpZHRoPSIyIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiPjxyZWN0IHg9IjIiIHk9IjQiIHdpZHRoPSIyMCIgaGVpZ2h0PSIxNiIgcng9IjIiLz48cGF0aCBkPSJtMjIgNy0xMCA2TDIgNyIvPjwvc3ZnPg%3D%3D)](mailto:elias.tobin@zarperions.com)
 [![CCNA](https://img.shields.io/badge/Cisco-CCNA-1BA0D7?style=flat-square&logo=cisco&logoColor=white)](https://www.credly.com/badges/8d46b3aa-948c-4b5d-b7a3-601fb8a5f801/public_url)
 
 <br clear="right"/>
