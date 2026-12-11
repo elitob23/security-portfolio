@@ -42,6 +42,7 @@ Identified a firewall admin page receiving 73,000 brute-force attempts per week,
 |---|---|
 | [Firewall Admin Exposure](work-projects/fortigate-admin-exposure) | Investigated and closed an exposed firewall admin interface, then built and tested a detection rule for external admin logins |
 | [CQL Library](work-projects/cql-queries) | Detection rules, hunting queries and an NG-SIEM dashboard written in CrowdStrike Query Language, including ClickFix and privilege escalation detections |
+| [Aruba Instant On Parser](work-projects/cql-queries/aruba-instant-on-parser) | NG-SIEM parser that maps Aruba Instant On switch syslog to ECS fields, so switch admin logins and config changes can be searched and alerted on |
 
 ### Security Operations and Automation
 | Project | Description |
@@ -84,7 +85,7 @@ work-projects/
 ├── jit-access-model/               Just-in-time privileged access
 ├── password-policy/                Domain-wide password policy
 ├── fortigate-admin-exposure/       Firewall exposure and detection rule
-├── cql-queries/                    CQL detections, hunting queries and a dashboard
+├── cql-queries/                    CQL detections, hunting queries, a parser and a dashboard
 ├── security-triage-playbook/       Alert triage playbooks
 ├── soar-automation/                Falcon Fusion SOAR workflows
 ├── claude-code-skills/             AI-assisted investigation skills

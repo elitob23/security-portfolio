@@ -31,6 +31,13 @@ Ad-hoc questions answered from data the Falcon sensor already collects.
 | [ShieldBreak Hosts](shieldbreak-hosts) | Which endpoints are exposed to a newly announced CVE, with the context to prioritize them |
 | [Windows 11 24H2](w11-24h2) | Which endpoints are already on Windows 11 24H2 (build 26100) |
 
+### Parsers
+Falcon NG-SIEM parsers that turn third-party logs into searchable ECS fields.
+
+| Parser | What it parses |
+|---|---|
+| [Aruba Instant On Switches](aruba-instant-on-parser) | Syslog from HPE Aruba Instant On 1930/1960 switches: admin logins with user, source IP and outcome, config changes, and port events |
+
 ### Dashboards
 | Dashboard | What it shows |
 |---|---|
@@ -44,6 +51,7 @@ cql-queries/
 ├── <query-name>/
 │   ├── README.md             What it finds, how it works, how to read the results
 │   ├── <query>.cql           The query itself
+│   ├── <parser>.yaml         Parser definition with test cases (parsers)
 │   ├── howitworks.txt        Block-by-block walkthrough (larger queries)
 │   └── investigation/        Follow-up queries for an alert (detections)
 ```
