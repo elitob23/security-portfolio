@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260" viewBox="0 0 900 260" font-family="Segoe UI, Helvetica, Arial, sans-serif" role="img" aria-label="Aruba Instant On Parser: switch syslog parsed by a header regex, routed by category, and mapped to ECS fields in Falcon NG-SIEM">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b0f19"/>
+      <stop offset="1" stop-color="#0a1c1c"/>
+    </linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2bb5a8"/>
+      <stop offset="1" stop-color="#7ee2d6"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="260" rx="14" fill="url(#bg)"/>
+
+  <!-- Network switch sending log lines -->
+  <g transform="translate(60,54)"><rect x="4" y="18" width="112" height="56" rx="10" stroke="#2bb5a8" stroke-width="5" stroke-linejoin="round" fill="none"/><rect x="20" y="34" width="12" height="10" rx="2" fill="#3a3f4f"/><rect x="38" y="34" width="12" height="10" rx="2" fill="#3a3f4f"/><rect x="56" y="34" width="12" height="10" rx="2" fill="#3a3f4f"/><rect x="74" y="34" width="12" height="10" rx="2" fill="#3a3f4f"/><rect x="20" y="50" width="12" height="10" rx="2" fill="#3a3f4f"/><rect x="38" y="50" width="12" height="10" rx="2" fill="#3a3f4f"/><rect x="56" y="50" width="12" height="10" rx="2" fill="#3a3f4f"/><rect x="74" y="50" width="12" height="10" rx="2" fill="#3a3f4f"/><circle cx="101" cy="39" r="4" fill="#7ee2d6"/><path d="M60 82 V96 M54 90 L60 97 L66 90" stroke="#7ee2d6" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/><line x1="8" y1="112" x2="110" y2="112" stroke="#3a3f4f" stroke-width="5" stroke-linecap="round"/><line x1="8" y1="130" x2="84" y2="130" stroke="#3a3f4f" stroke-width="5" stroke-linecap="round"/><line x1="8" y1="148" x2="98" y2="148" stroke="#3a3f4f" stroke-width="5" stroke-linecap="round"/></g>
+
+  <text x="220" y="86" fill="#f5f5f7" font-size="34" font-weight="700">Aruba Instant On Parser</text>
+  <text x="221" y="118" fill="#a9adbb" font-size="17">Switch syslog to ECS fields · admin logins · config changes · ports</text>
+
+  <!-- Parse flow: raw -> header -> route -> fields -->
+  <g transform="translate(220,166)" font-size="14">
+    <text x="69" y="-8" fill="#6b7080" text-anchor="middle" font-size="12" letter-spacing="1.5">RAW</text>
+    <rect x="0" y="0" width="138" height="48" rx="10" fill="none" stroke="#3a3f4f" stroke-width="2"/>
+    <text x="69" y="29" fill="#a9adbb" text-anchor="middle">Switch syslog</text>
+    <path d="M143 24 H155 M150 19 L156 24 L150 29" stroke="#7ee2d6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="229" y="-8" fill="#6b7080" text-anchor="middle" font-size="12" letter-spacing="1.5">PARSE</text>
+    <rect x="160" y="0" width="138" height="48" rx="10" fill="none" stroke="#3a3f4f" stroke-width="2"/>
+    <text x="229" y="29" fill="#a9adbb" text-anchor="middle">Header regex</text>
+    <path d="M303 24 H315 M310 19 L316 24 L310 29" stroke="#7ee2d6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="389" y="-8" fill="#6b7080" text-anchor="middle" font-size="12" letter-spacing="1.5">ROUTE</text>
+    <rect x="320" y="0" width="138" height="48" rx="10" fill="none" stroke="#3a3f4f" stroke-width="2"/>
+    <text x="389" y="29" fill="#a9adbb" text-anchor="middle" font-family="Consolas, ui-monospace, Menlo, monospace" font-size="13">AAA·SYSLOG·LINK</text>
+    <path d="M463 24 H475 M470 19 L476 24 L470 29" stroke="#7ee2d6" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+
+    <text x="549" y="-8" fill="#7ee2d6" text-anchor="middle" font-size="12" letter-spacing="1.5" font-weight="600">SEARCHABLE</text>
+    <rect x="480" y="0" width="138" height="48" rx="10" fill="#2bb5a8" fill-opacity="0.14" stroke="#2bb5a8" stroke-width="2"/>
+    <text x="549" y="29" fill="#f5f5f7" text-anchor="middle" font-weight="600">ECS fields</text>
+  </g>
+</svg>

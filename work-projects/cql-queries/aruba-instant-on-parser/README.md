@@ -1,5 +1,7 @@
 # aruba-instant-on-parser
 
+<img width="900" alt="Aruba Instant On Parser banner showing switch syslog parsed by a header regex, routed by category and mapped to ECS fields" src="banner.svg" />
+
 A Falcon Next-Gen SIEM (LogScale) parser for syslog from HPE Aruba Instant On switches (1930 / 1960 series). It splits each line into ECS-style fields, so switch admin logins, config changes and port events can be searched and alerted on like any other data source.
 
 **Author:** Elias Tobin
