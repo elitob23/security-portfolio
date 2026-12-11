@@ -1,7 +1,13 @@
 $schema: https://schemas.humio.com/parser/v0.3.0
 name: aruba-instanton-syslog
 script: |-
-  // Aruba Instant On switches (1930/1960) - v0.3.0
+  // Name:        Aruba Instant On switch syslog parser
+  // Purpose:     Maps HPE Aruba Instant On 1930/1960 switch syslog to ECS fields:
+  //              web UI logins, config changes and port events
+  // Data source: Switch syslog (RFC 5424 header)
+  // Version:     0.3.0
+  // Status:      Production
+  //
   // Format: <pri>1 <switch time> <switch ip> <CATEGORY> - <ACTION> - Hostname: <NAME>,<message>
   // @timestamp stays = arrival time: the switch clocks are wrong, so switch time is kept only as a field.
 
@@ -59,16 +65,16 @@ tagFields:
 fieldsToBeRemovedBeforeParsing: []
 testCases:
   - event:
-      rawString: "<190>1 2026-12-10T11:01:41-07:00 192.0.2.10 AAA - CONNECT - Hostname: <SW-01>,New https connection for user admin, source 192.0.2.50 destination 192.0.2.10 ACCEPTED  "
+      rawString: "<190>1 2026-12-10T18:01:41Z 192.0.2.10 AAA - CONNECT - Hostname: <SW-01>,New https connection for user admin, source 192.0.2.50 destination 192.0.2.10 ACCEPTED  "
   - event:
-      rawString: "<188>1 2026-12-10T08:33:51-07:00 192.0.2.10 AAA - REJECT - Hostname: <SW-01>,New https connection for user admin, source 192.0.2.50 destination 192.0.2.10  REJECTED  "
+      rawString: "<188>1 2026-12-10T15:33:51Z 192.0.2.10 AAA - REJECT - Hostname: <SW-01>,New https connection for user admin, source 192.0.2.50 destination 192.0.2.10  REJECTED  "
   - event:
-      rawString: "<190>1 2026-12-10T11:12:06-07:00 192.0.2.10 AAA - DISCONNECT - Hostname: <SW-01>,https connection for user admin, source 192.0.2.50 destination 192.0.2.10 TERMINATED  "
+      rawString: "<190>1 2026-12-10T18:12:06Z 192.0.2.10 AAA - DISCONNECT - Hostname: <SW-01>,https connection for user admin, source 192.0.2.50 destination 192.0.2.10 TERMINATED  "
   - event:
-      rawString: "<189>1 2026-12-10T10:59:09-07:00 192.0.2.10 SYSLOG - NOSYSLOGSERVER - Hostname: <SW-01>,delete syslog server 192.0.2.34  "
+      rawString: "<189>1 2026-12-10T17:59:09Z 192.0.2.10 SYSLOG - NOSYSLOGSERVER - Hostname: <SW-01>,delete syslog server 192.0.2.34  "
   - event:
-      rawString: "<188>1 2026-12-10T18:01:25-07:00 192.0.2.10 LINK - Down - Hostname: <SW-01>, 1/18  "
+      rawString: "<188>1 2026-12-11T01:01:25Z 192.0.2.10 LINK - Down - Hostname: <SW-01>, 1/18  "
   - event:
-      rawString: "<188>1 2026-12-10T17:35:50-06:00 192.0.2.11 LINK - Down - Hostname: <SW-02>, 38  "
+      rawString: "<188>1 2026-12-10T23:35:50Z 192.0.2.11 LINK - Down - Hostname: <SW-02>, 38  "
   - event:
-      rawString: "<190>1 2026-12-10T18:02:27-07:00 192.0.2.10 NT_poe - PowerNegStatus - Hostname: <SW-01>,Port 1/21 power negotiation completed, LLDP resolved power is 13 watts  "
+      rawString: "<190>1 2026-12-11T01:02:27Z 192.0.2.10 NT_poe - PowerNegStatus - Hostname: <SW-01>,Port 1/21 power negotiation completed, LLDP resolved power is 13 watts  "

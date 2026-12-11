@@ -8,6 +8,14 @@ A Falcon Next-Gen SIEM (LogScale) parser for syslog from HPE Aruba Instant On sw
 
 Parser file: [`aruba-instanton-syslog.yaml`](aruba-instanton-syslog.yaml)
 
+| | |
+|---|---|
+| **Vendor** | HPE Aruba Instant On (1930 / 1960 switches) |
+| **Data source** | Switch syslog (RFC 5424 header) |
+| **Schema** | ECS 8.11, NG-SIEM parser standard |
+| **Version** | 0.3.0 |
+| **Status** | Production |
+
 ## Purpose
 
 Instant On switches can send syslog, but Falcon NG-SIEM has no built-in parser for them. Without one, every event lands as a raw string, and you can't easily answer questions like *who logged in to the switch, from where, and did it work?*
@@ -29,7 +37,7 @@ Every line follows the same header:
 Example:
 
 ```text
-<190>1 2026-12-10T11:01:41-07:00 192.0.2.10 AAA - CONNECT - Hostname: <SW-01>,New https connection for user admin, source 192.0.2.50 destination 192.0.2.10 ACCEPTED
+<190>1 2026-12-10T18:01:41Z 192.0.2.10 AAA - CONNECT - Hostname: <SW-01>,New https connection for user admin, source 192.0.2.50 destination 192.0.2.10 ACCEPTED
 ```
 
 ## How it works
@@ -74,13 +82,17 @@ event.module="aruba-instant-on" event.category[0]="authentication" event.outcome
 | groupBy([observer.hostname, user.name, source.ip], function=count())
 ```
 
-## Limitations
+## Limitations and tuning
 
 - **Tested against 1930 / 1960 output only.** Other Instant On models, or other firmware versions, may format messages differently.
-- **Unknown categories fall through to `network` / `info`.** A new category that matters for security would need its own `case` branch.
+- **Unknown categories fall through to `network` / `info`.** To handle a new category that matters for security, add its own branch to the `case` block.
 - **No outcome for `TERMINATED`.** Logouts are tagged `event.type=end` with no `event.outcome`, which is expected for ECS.
 - **Test cases check parsing, not output.** They confirm each sample parses but don't yet assert expected field values.
 
+## Related
+
+- [LogScale community content](https://github.com/CrowdStrike/logscale-community-content): CrowdStrike's public parser library. This parser is planned as a contribution.
+
 ## Status
 
-v0.3.0. Planned: contribute to the [LogScale community content](https://github.com/CrowdStrike/logscale-community-content) repository.
+Production
